@@ -1,0 +1,21 @@
+services:
+  mongodb:
+    image: mongo:8.0
+    container_name: backup-mongodb
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:27017:27017"
+
+    env_file:
+      - .env
+
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASS}
+
+    volumes:
+        - mongodb_data:/data/db
+
+volumes:
+  mongodb_data:

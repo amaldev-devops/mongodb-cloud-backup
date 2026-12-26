@@ -1,0 +1,20 @@
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+
+# MongoDB backup archives
+backups/
+*.archive.gz
+*.tmp
+
+# Logs
+logs/
+*.log
+
+# Temporary files
+*.swp
+*~
+
+# OS files
+.DS_Store
